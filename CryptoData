@@ -1,0 +1,10 @@
+import ccxt
+from pprint import pprint
+
+exchange = ccxt.kraken()
+order_book = exchange.fetch_order_book('BTC/USD')
+
+
+pprint(order_book["bids"])
+print('-'*10)
+pprint(order_book["asks"])

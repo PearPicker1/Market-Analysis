@@ -1,0 +1,11 @@
+import yfinance as yf
+from pprint import pprint
+
+# Initialize a Ticker object (e.g., Apple)
+aapl = yf.Ticker("AAPL")
+
+# Get historical market data (e.g., last 1 month)
+hist = aapl.history(period="1mo")
+info = aapl.info
+pprint(hist.head())
+pprint(info)
