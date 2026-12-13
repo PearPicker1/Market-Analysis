@@ -1,0 +1,25 @@
+import numpy as np
+import matplotlib.pyplot as plt
+
+rng = np.random.default_rng()
+samples = []
+
+plt.ion()
+fig, ax = plt.subplots()
+
+for i in range(50):
+    five_nums = rng.normal(loc=0, scale=1, size=5)
+    poisson_nums = rng.poisson(lam=3, size=1000)
+    samples += five_nums.tolist()
+    samples += poisson_nums.tolist()
+
+    ax.clear()
+    ax.hist(samples, bins=20, alpha=0.7, color='blue')
+    ax.set_title(f'Iteration {i+1}: Histogram of 5 Random Numbers')
+
+    plt.pause(0.01)
+
+
+plt.ioff()
+plt.show()
+print(five_nums)
